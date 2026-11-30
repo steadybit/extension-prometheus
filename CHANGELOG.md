@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.1.42
+
+- build(deps): bump github.com/KimMachineGun/automemlimit
+- build(deps): bump github.com/moby/moby/api from 1.56.1 to 1.57.0
+- build(deps): bump github.com/prometheus/common from 0.73.1 to 0.74.0
+- build(deps): bump github.com/sethvargo/go-retry from 0.5.0 to 0.7.0
+- build(deps): bump the steadybit group with 2 updates
+- chore: remove invalid artifacthub.io/images annotation
+- ci: restart test environments without the deployer token (#328)
+- ci: stop passing unused secrets to the shared workflow (#327)
+
 ## v2.1.41
 
 - build(deps): bump github.com/testcontainers/testcontainers-go
