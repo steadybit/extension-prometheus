@@ -51,7 +51,7 @@ func (f MetricCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.metrics", extinstance.PrometheusInstanceTargetId),
 		Label:       "Prometheus metrics",
-		Description: "Gather and check on Prometheus metrics",
+		Description: "Gather and check on Prometheus metrics.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        extutil.Ptr(extinstance.PrometheusIcon),
 		Technology:  new("Prometheus"),
@@ -61,8 +61,8 @@ func (f MetricCheckAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionExactlyOne),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "instance-name",
-					Description: new("Find prometheus-instance by instance-name"),
+					Label:       "Instance name",
+					Description: new("Find Prometheus instance by instance name"),
 					Query:       "prometheus.instance.name=\"\"",
 				},
 			}),
@@ -89,7 +89,7 @@ func (f MetricCheckAction) Describe() action_kit_api.ActionDescription {
 				Parameters: []action_kit_api.ActionParameter{
 					{
 						Name:     "query",
-						Label:    "PromQL Query",
+						Label:    "PromQL query",
 						Required: new(true),
 						Type:     action_kit_api.ActionParameterTypeString,
 					},
@@ -165,7 +165,7 @@ func (f MetricCheckAction) QueryMetrics(ctx context.Context, request action_kit_
 	// QueryRange returns a matrix instead of a vector
 	matrix, ok := result.(model.Matrix)
 	if !ok {
-		return nil, new(extension_kit.ToError("PromQL range query returned unexpected result. Expected matrix type as query result", nil))
+		return nil, new(extension_kit.ExtensionError{Title: "PromQL range query returned unexpected result", Detail: new("Expected matrix type as query result.")})
 	}
 
 	// Process the matrix result
