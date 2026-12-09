@@ -165,7 +165,7 @@ func (f MetricCheckAction) QueryMetrics(ctx context.Context, request action_kit_
 	// QueryRange returns a matrix instead of a vector
 	matrix, ok := result.(model.Matrix)
 	if !ok {
-		return nil, new(extension_kit.ExtensionError{Title: "PromQL range query returned unexpected result", Detail: new("Expected matrix type as query result")})
+		return nil, new(extension_kit.ExtensionError{Title: "PromQL range query returned unexpected result", Detail: new("Expected matrix type as query result.")})
 	}
 
 	// Process the matrix result
