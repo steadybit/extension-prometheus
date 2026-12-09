@@ -42,7 +42,7 @@ func (d *instanceDiscovery) DescribeTarget() discovery_kit_api.TargetDescription
 	return discovery_kit_api.TargetDescription{
 		Id:       PrometheusInstanceTargetId,
 		Label:    discovery_kit_api.PluralLabel{One: "Prometheus instance", Other: "Prometheus instances"},
-		Category: new("monitoring"),
+		Category: new("Monitoring"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(PrometheusIcon),
 		Table: discovery_kit_api.Table{
