@@ -110,7 +110,7 @@ func (f MetricCheckAction) Start(_ context.Context, _ *MetricCheckState) (*actio
 func (f MetricCheckAction) QueryMetrics(ctx context.Context, request action_kit_api.QueryMetricsRequestBody) (*action_kit_api.QueryMetricsResult, error) {
 	instance, err := extinstance.FindInstanceByName(request.Target.Name)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to find Prometheus instance named '%s'", request.Target.Name), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to find Prometheus instance named \"%s\"", request.Target.Name), err))
 	}
 
 	client, err := instance.GetApiClient()
@@ -154,7 +154,7 @@ func (f MetricCheckAction) QueryMetrics(ctx context.Context, request action_kit_
 		return nil
 	})
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to execute Prometheus range query against instance '%s' from %s to %s with query '%s'",
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to execute Prometheus range query against instance \"%s\" from %s to %s with query: %s",
 			request.Target.Name,
 			start,
 			end,
